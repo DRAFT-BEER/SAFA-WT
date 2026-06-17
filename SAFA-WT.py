@@ -80,9 +80,9 @@ class FreqAttention(nn.Module):
         return x * y
 
 
-class WTConv2d(nn.Module):
+class SAFA_WT(nn.Module):
     def __init__(self, in_channels, out_channels, kernel_size=5, stride=1, bias=True, wt_levels=1, wt_type='db1'):
-        super(WTConv2d, self).__init__()
+        super(SAFA_WT, self).__init__()
 
         assert in_channels == out_channels
 
@@ -190,8 +190,8 @@ class WTConv2d(nn.Module):
 
 
 if __name__ == '__main__':
-    print("Initializing SAFA-WTConv2d...")
-    block = WTConv2d(in_channels=64, out_channels=64, wt_levels=2, wt_type='db1')
+    print("Initializing SAFA_WT...")
+    block = SAFA_WT(in_channels=64, out_channels=64, wt_levels=2, wt_type='db1')
 
     input_tensor = torch.randn(2, 64, 128, 128)
 
